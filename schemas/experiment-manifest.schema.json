@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tinnci/zectrix-note4-epd-lab/schemas/experiment-manifest.schema.json",
+  "title": "Zectrix Note 4 EPD experiment manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "timestamp",
+    "firmware_commit",
+    "waveform_id",
+    "waveform_sha256",
+    "pattern_id",
+    "previous_state",
+    "temperature_c",
+    "battery_mv",
+    "refresh_mode"
+  ],
+  "properties": {
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "firmware_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "waveform_id": { "type": "string", "minLength": 1 },
+    "waveform_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "pattern_id": { "type": "string", "minLength": 1 },
+    "previous_state": { "type": "string", "minLength": 1 },
+    "temperature_c": { "type": "number" },
+    "battery_mv": { "type": "integer", "minimum": 0 },
+    "refresh_mode": {
+      "enum": ["full-1bpp", "partial-1bpp", "full-4bpp"]
+    },
+    "pass_count": { "type": "integer", "minimum": 1 },
+    "refresh_duration_ms": { "type": "number", "minimum": 0 },
+    "capture_settings": { "type": "object" },
+    "notes": { "type": "string" }
+  }
+}

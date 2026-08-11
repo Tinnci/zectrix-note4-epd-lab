@@ -1,0 +1,14 @@
+# Raw captures and generated datasets can be large or privacy-sensitive.
+data/
+captures/
+results/
+
+# Generated Python files and local environments.
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and operating-system files.
+.DS_Store
+*.swp
+*~
