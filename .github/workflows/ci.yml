@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate schemas and JSON
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Validate JSON Schema (Draft 2020-12)
+        run: |
+          uvx --with jsonschema python3 -c "
+          import json, pathlib, jsonschema
+          for path in sorted(pathlib.Path('schemas').glob('*.schema.json')):
+              data = json.loads(path.read_text(encoding='utf-8'))
+              jsonschema.Draft202012Validator.check_schema(data)
+              print(f'Valid Draft 2020-12 schema: {path}')
+          "
